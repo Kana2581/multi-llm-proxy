@@ -12,18 +12,17 @@ OpenAI /v1/responses 入口集成测试
   6. 拒绝内置工具类型
 """
 import json
+import os
 import httpx
 
-PROXY_BASE = "http://localhost:8000"
+PROXY_BASE = os.environ.get("PROXY_BASE_URL", "http://localhost:9099")
 URL = f"{PROXY_BASE}/v1/responses"
 
 PASS = "✓"
 FAIL = "✗"
 
-MODELS_TO_TEST = [
-    "gpt-4o-mini",
-    "gpt-5.4",
-]
+# 用逗号分隔的模型列表，例: TEST_MODELS=gpt-4o,gpt-4o-mini
+MODELS_TO_TEST = os.environ.get("TEST_MODELS", "gpt-4o").split(",")
 
 WEATHER_TOOL = {
     "type": "function",

@@ -226,15 +226,8 @@ def test_gemini_stream(model: str, prompt: str = "数 1 到 5，每个数字之�
 
 # ── 测试套件 ────────────────────────────────────────────────────────────
 
-MODELS_TO_TEST = [
-    "gpt-4o-mini",
-    "gpt-5.4",
-    "gemini-2.0-flash",
-    "gemini-1.5-pro",
-    # 有 Anthropic key 时取消注释：
-    # "claude-sonnet-4-6",
-    # "claude-opus-4-7",
-]
+# 用逗号分隔的模型列表，例: TEST_MODELS=gpt-4o,gemini-2.0-flash
+MODELS_TO_TEST = os.environ.get("TEST_MODELS", "gpt-4o").split(",")
 
 results: list[tuple[str, bool]] = []
 

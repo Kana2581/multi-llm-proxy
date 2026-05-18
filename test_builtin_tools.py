@@ -11,13 +11,14 @@ OpenAI Responses API 内置工具测试
   - 自定义 function 工具              → 正常工作（转成 Chat Completions）
 """
 
+import os
 import time
 from langchain_openai import ChatOpenAI
 from langchain_core.tools import tool
 
-PROXY_BASE = "http://localhost:8000"
+PROXY_BASE = os.environ.get("PROXY_BASE_URL", "http://localhost:9099")
 DUMMY_KEY = "sk-not-checked-by-proxy"
-MODEL = "gpt-4o-mini"
+MODEL = os.environ.get("PROXY_MODEL", "gpt-4o")
 
 PASS = "✓"
 FAIL = "✗"

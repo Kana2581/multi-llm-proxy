@@ -13,6 +13,7 @@
 OpenAI IR 转给上游。
 """
 
+import os
 import time
 
 from langchain_openai import ChatOpenAI
@@ -20,16 +21,21 @@ from langchain_anthropic import ChatAnthropic
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage
 
-PROXY_BASE = "http://localhost:8000"
+PROXY_BASE = os.environ.get("PROXY_BASE_URL", "http://localhost:9099")
 DUMMY_KEY = "sk-not-checked-by-proxy"
 
-IMAGE_URL = "http://139.224.106.248/files/generated/2026/04/25/de499666e76a4de685557092e85387f9.png.thumb.webp"
+# 可通过 TEST_IMAGE_URL 环境变量替换为任意可公开访问的图片 URL
+IMAGE_URL = os.environ.get(
+    "TEST_IMAGE_URL",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/481px-Cat03.jpg",
+)
 PROMPT_TEXT = "请用一两句话描述这张图片里你看到了什么。"
 
-MODELS = ["gpt-4o-mini", "gpt-5.4", "gemini-2.0-flash", "gemini-1.5-pro"]
+# 用逗号分隔的模型列表，例: TEST_MODELS=gpt-4o,gemini-2.0-flash
+MODELS = os.environ.get("TEST_MODELS", "gpt-4o").split(",")
 
 # 通过即可：模型描述里出现以下任一关键词就算认出图像内容
-EXPECTED_KEYWORDS = ["人", "男", "西装", "国旗", "微笑", "卡通", "插画", "总统", "肖像"]
+EXPECTED_KEYWORDS = ["猫", "cat", "动物", "animal", "毛", "爪", "眼", "灰", "橙"]
 
 PASS = "✓"
 FAIL = "✗"
