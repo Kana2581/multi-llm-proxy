@@ -23,3 +23,6 @@ logs/
 
 # 调试目录
 dbg/
+
+# Claude Code 本地配置
+.claude/
