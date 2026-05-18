@@ -1,0 +1,25 @@
+# 本地配置（含真实 API Key，永远不要提交）
+config.yaml
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 日志
+*.log
+proxy*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 调试目录
+dbg/

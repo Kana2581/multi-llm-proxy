@@ -1,0 +1,50 @@
+port: 9099
+
+# provider_groups: 每组共享同一 base_url / api_key，下面列出的 models 都路由到该组。
+# config.py 会在启动时将 ${ENV_VAR} 替换为同名环境变量的值。
+# 复制本文件为 config.yaml，填入真实密钥，永远不要把 config.yaml 提交到 git。
+
+provider_groups:
+
+  # ── OpenAI 原生 ──────────────────────────────────────────────────────────────
+  native_openai:
+    provider: openai
+    api_key: "${OPENAI_API_KEY}"
+    models:
+      - gpt-4o
+      - gpt-4o-mini
+      - o3
+      - o4-mini
+
+  # ── Anthropic 原生 ───────────────────────────────────────────────────────────
+  native_claude:
+    provider: claude
+    api_key: "${ANTHROPIC_API_KEY}"
+    models:
+      - claude-opus-4-7
+      - claude-sonnet-4-6
+      - claude-haiku-4-5-20251001
+
+  # ── Google Gemini 原生 ───────────────────────────────────────────────────────
+  native_gemini:
+    provider: gemini
+    api_key: "${GOOGLE_API_KEY}"
+    models:
+      - gemini-2.0-flash
+      - gemini-1.5-pro
+
+  # ── 任意 OpenAI 兼容后端（vLLM / Ollama / 第三方网关）──────────────────────
+  # my_openai_compat:
+  #   provider: openai
+  #   base_url: "${OPENAI_COMPAT_BASE_URL}"   # e.g. https://your-gateway.com
+  #   api_key: "${OPENAI_COMPAT_API_KEY}"
+  #   models:
+  #     - your-model-name
+
+  # ── 本地 Ollama（无需 api_key）──────────────────────────────────────────────
+  # local_ollama:
+  #   provider: ollama
+  #   base_url: "http://localhost:11434"
+  #   models:
+  #     - llama3
+  #     - qwen2.5
