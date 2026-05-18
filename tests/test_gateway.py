@@ -1,6 +1,6 @@
 """
 网关连通性验证 —— 四套协议，支持多目标
-用法: uv run python test_gateway.py
+用法: uv run python tests/test_gateway.py
 
 测试协议:
   1. OpenAI    POST /v1/chat/completions      非流式 / 流式 / 工具调用
@@ -10,20 +10,17 @@
 """
 
 import json
-import os
 import time
 import httpx
 from openai import OpenAI
-
-PASS = "✓"
-FAIL = "✗"
+from _config import PROXY_BASE, API_KEY, MODEL, PASS, FAIL
 
 TARGETS = [
     {
         "label": "ai-proxy",
-        "base":  os.environ.get("PROXY_BASE_URL", "http://localhost:9099"),
-        "key":   os.environ.get("PROXY_API_KEY", "sk-any"),
-        "model": os.environ.get("PROXY_MODEL", "gpt-4o"),
+        "base":  PROXY_BASE,
+        "key":   API_KEY,
+        "model": MODEL,
     },
 ]
 

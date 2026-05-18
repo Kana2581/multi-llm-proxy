@@ -1,8 +1,7 @@
 """
 OpenAI /v1/responses 入口集成测试
-用法: uv run python test_responses.py
+用法: uv run python tests/test_responses.py
 
-要求: 代理运行在 http://localhost:8000
 测试场景:
   1. 非流式 — 纯文本
   2. 流式   — 纯文本
@@ -12,17 +11,13 @@ OpenAI /v1/responses 入口集成测试
   6. 拒绝内置工具类型
 """
 import json
-import os
 import httpx
+from _config import PROXY_BASE, MODELS, PASS, FAIL
 
-PROXY_BASE = os.environ.get("PROXY_BASE_URL", "http://localhost:9099")
 URL = f"{PROXY_BASE}/v1/responses"
 
-PASS = "✓"
-FAIL = "✗"
-
 # 用逗号分隔的模型列表，例: TEST_MODELS=gpt-4o,gpt-4o-mini
-MODELS_TO_TEST = os.environ.get("TEST_MODELS", "gpt-4o").split(",")
+MODELS_TO_TEST = MODELS
 
 WEATHER_TOOL = {
     "type": "function",

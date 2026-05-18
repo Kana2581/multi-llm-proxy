@@ -1,7 +1,7 @@
 """
 多模态图像识别测试 —— 通过 proxy 三套入口让模型描述同一张图
 
-用法: uv run python test_multimodal.py
+用法: uv run python tests/test_multimodal.py
 
 测试矩阵: 4 个 model × 3 种 LangChain 客户端
 
@@ -13,32 +13,18 @@
 OpenAI IR 转给上游。
 """
 
-import os
 import time
 
 from langchain_openai import ChatOpenAI
 from langchain_anthropic import ChatAnthropic
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import HumanMessage
+from _config import PROXY_BASE, API_KEY, MODELS, IMAGE_URL, PASS, FAIL
 
-PROXY_BASE = os.environ.get("PROXY_BASE_URL", "http://localhost:9099")
-DUMMY_KEY = "sk-not-checked-by-proxy"
-
-# 可通过 TEST_IMAGE_URL 环境变量替换为任意可公开访问的图片 URL
-IMAGE_URL = os.environ.get(
-    "TEST_IMAGE_URL",
-    "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/481px-Cat03.jpg",
-)
 PROMPT_TEXT = "请用一两句话描述这张图片里你看到了什么。"
-
-# 用逗号分隔的模型列表，例: TEST_MODELS=gpt-4o,gemini-2.0-flash
-MODELS = os.environ.get("TEST_MODELS", "gpt-4o").split(",")
 
 # 通过即可：模型描述里出现以下任一关键词就算认出图像内容
 EXPECTED_KEYWORDS = ["猫", "cat", "动物", "animal", "毛", "爪", "眼", "灰", "橙"]
-
-PASS = "✓"
-FAIL = "✗"
 
 
 def make_message() -> HumanMessage:
@@ -52,7 +38,7 @@ def make_openai(model: str):
     return ChatOpenAI(
         model=model,
         base_url=f"{PROXY_BASE}/v1",
-        api_key=DUMMY_KEY,
+        api_key=API_KEY,
         temperature=0,
     )
 
@@ -61,7 +47,7 @@ def make_anthropic(model: str):
     return ChatAnthropic(
         model=model,
         anthropic_api_url=PROXY_BASE,
-        api_key=DUMMY_KEY,
+        api_key=API_KEY,
         temperature=0,
         max_tokens=300,
     )
@@ -71,7 +57,7 @@ def make_gemini(model: str):
     return ChatGoogleGenerativeAI(
         model=model,
         base_url=PROXY_BASE,
-        google_api_key=DUMMY_KEY,
+        google_api_key=API_KEY,
         temperature=0,
     )
 

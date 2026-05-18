@@ -1,7 +1,7 @@
 """
 OpenAI Responses API 内置工具测试
 
-用法: uv run python test_builtin_tools.py
+用法: uv run python tests/test_builtin_tools.py
 
 测试 LangChain ChatOpenAI(output_version="responses/v1") + 内置工具
 是否能通过代理转发。
@@ -11,24 +11,17 @@ OpenAI Responses API 内置工具测试
   - 自定义 function 工具              → 正常工作（转成 Chat Completions）
 """
 
-import os
 import time
 from langchain_openai import ChatOpenAI
 from langchain_core.tools import tool
-
-PROXY_BASE = os.environ.get("PROXY_BASE_URL", "http://localhost:9099")
-DUMMY_KEY = "sk-not-checked-by-proxy"
-MODEL = os.environ.get("PROXY_MODEL", "gpt-4o")
-
-PASS = "✓"
-FAIL = "✗"
+from _config import PROXY_BASE, API_KEY, MODEL, PASS, FAIL
 
 
 def make_responses_client() -> ChatOpenAI:
     return ChatOpenAI(
         model=MODEL,
         base_url=f"{PROXY_BASE}/v1",
-        api_key=DUMMY_KEY,
+        api_key=API_KEY,
         temperature=0,
         # 让 LangChain 走 /v1/responses 而不是 /v1/chat/completions
         output_version="responses/v1",
@@ -98,7 +91,7 @@ print("-" * 72)
 baseline = ChatOpenAI(
     model=MODEL,
     base_url=f"{PROXY_BASE}/v1",
-    api_key=DUMMY_KEY,
+    api_key=API_KEY,
     temperature=0,
 )
 ok = run_case("/v1/chat/completions plain", baseline, "你好，简短回复一句话")

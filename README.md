@@ -168,13 +168,13 @@ export PROXY_MODEL="gpt-4o"         # 使用 config.yaml 中已注册的模型�
 uv run python main.py &
 
 # 运行各测试脚本
-uv run python test_proxy.py          # OpenAI SDK：非流式 / 流式 / 工具调用
-uv run python test_agent.py          # LangChain react agent，多协议对比
-uv run python test_native_agent.py   # 原生 SDK agent，多协议对比
-uv run python test_gateway.py        # 四种协议全量连通性验证
-uv run python test_multimodal.py     # 图片输入，三种客户端
-uv run python test_responses.py      # /v1/responses 端点
-uv run python test_builtin_tools.py  # 内置工具拒绝验证
+uv run python tests/test_proxy.py          # OpenAI SDK：非流式 / 流式 / 工具调用
+uv run python tests/test_agent.py          # LangChain react agent，多协议对比
+uv run python tests/test_native_agent.py   # 原生 SDK agent，多协议对比
+uv run python tests/test_gateway.py        # 四种协议全量连通性验证
+uv run python tests/test_multimodal.py     # 图片输入，三种客户端
+uv run python tests/test_responses.py      # /v1/responses 端点
+uv run python tests/test_builtin_tools.py  # 内置工具拒绝验证
 ```
 
 ---

@@ -2,6 +2,8 @@
 原生 SDK Agent 测试 —— 多目标对比
 不依赖 LangChain，手动实现工具调用循环
 
+用法: uv run python tests/test_native_agent.py
+
 协议:
   1. OpenAI    POST /v1/chat/completions  (openai SDK)
   2. Anthropic POST /v1/messages          (anthropic SDK)
@@ -12,22 +14,19 @@
 """
 
 import json
-import os
 import time
 from openai import OpenAI
 import anthropic
 from google import genai
 from google.genai import types as gtypes
-
-PASS = "✓"
-FAIL = "✗"
+from _config import PROXY_BASE, API_KEY, MODEL, PASS, FAIL
 
 TARGETS = [
     {
         "label": "ai-proxy",
-        "base":  os.environ.get("PROXY_BASE_URL", "http://localhost:9099"),
-        "key":   os.environ.get("PROXY_API_KEY", "sk-any"),
-        "model": os.environ.get("PROXY_MODEL", "gpt-4o"),
+        "base":  PROXY_BASE,
+        "key":   API_KEY,
+        "model": MODEL,
     },
 ]
 

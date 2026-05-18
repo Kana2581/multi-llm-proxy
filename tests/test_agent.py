@@ -1,7 +1,7 @@
 """
 LangChain Agent 测试 —— 多目标对比
 
-用法: uv run python test_agent.py
+用法: uv run python tests/test_agent.py
 
 对每个目标跑 4 种 LangChain 客户端:
   ChatOpenAI               → POST /v1/chat/completions
@@ -13,7 +13,6 @@ LangChain Agent 测试 —— 多目标对比
   user prompt → get_weather(北京) → get_weather(上海) → add → 最终答案
 """
 
-import os
 import time
 
 from langchain.agents import create_agent
@@ -21,16 +20,14 @@ from langchain_core.tools import tool
 from langchain_openai import ChatOpenAI
 from langchain_anthropic import ChatAnthropic
 from langchain_google_genai import ChatGoogleGenerativeAI
-
-PASS = "✓"
-FAIL = "✗"
+from _config import PROXY_BASE, API_KEY, MODEL, PASS, FAIL
 
 TARGETS = [
     {
         "label": "ai-proxy",
-        "base":  os.environ.get("PROXY_BASE_URL", "http://localhost:9099"),
-        "key":   os.environ.get("PROXY_API_KEY", "sk-any"),
-        "model": os.environ.get("PROXY_MODEL", "gpt-4o"),
+        "base":  PROXY_BASE,
+        "key":   API_KEY,
+        "model": MODEL,
     },
 ]
 

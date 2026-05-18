@@ -1,6 +1,6 @@
 """
 AI Proxy 测试脚本
-用法: uv run python test_proxy.py
+用法: uv run python tests/test_proxy.py
 
 测试三套入口协议:
   - OpenAI 格式:  POST /v1/chat/completions
@@ -9,18 +9,13 @@ AI Proxy 测试脚本
 """
 
 import json
-import os
 import httpx
 from openai import OpenAI
+from _config import PROXY_BASE, API_KEY, MODELS, PASS, FAIL
 
-PROXY_BASE = os.environ.get("PROXY_BASE_URL", "http://localhost:9099")
 PROXY_URL = f"{PROXY_BASE}/v1"
-API_KEY = os.environ.get("PROXY_API_KEY", "sk-any")
 
 client = OpenAI(api_key=API_KEY, base_url=PROXY_URL)
-
-PASS = "✓"
-FAIL = "✗"
 
 
 def test_non_stream(model: str, prompt: str = "用一句话介绍你自己") -> bool:
@@ -227,7 +222,7 @@ def test_gemini_stream(model: str, prompt: str = "数 1 到 5，每个数字之�
 # ── 测试套件 ────────────────────────────────────────────────────────────
 
 # 用逗号分隔的模型列表，例: TEST_MODELS=gpt-4o,gemini-2.0-flash
-MODELS_TO_TEST = os.environ.get("TEST_MODELS", "gpt-4o").split(",")
+MODELS_TO_TEST = MODELS
 
 results: list[tuple[str, bool]] = []
 
